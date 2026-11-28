@@ -6,9 +6,8 @@ import pandas as pd
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-# ============================================================
 # 1) CARREGAR OS DADOS
-# ============================================================
+
 pasta_projeto = Path(__file__).resolve().parent.parent
 arquivo = (
     pasta_projeto
@@ -25,16 +24,15 @@ df = pd.read_excel(
     header=3
 ).dropna(how="all")
 
-# ============================================================
+
 # 2) CONFERIR A ESTRUTURA
-# ============================================================
 print("Colunas disponíveis:", df.columns.tolist())
 print(df.head().to_string(index=False))
 
-# ============================================================
 # 3) SOMAR OS CASOS POR DOENÇA NO PERÍODO
-# ============================================================
-# Ajuste os nomes das colunas se necessário
+
+
+# Ajuste os nomes das colunas para garantir consistência
 coluna_doenca = "Doença"
 coluna_casos = "Quantidade de casos"
 
@@ -56,18 +54,15 @@ total_por_doenca = (
 print("\nTotal de casos por doença no período:")
 print(total_por_doenca)
 
-# ============================================================
+
 # 4) IDENTIFICAR A DOENÇA COM MAIOR NÚMERO DE CASOS
-# ============================================================
 doenca_maior = total_por_doenca.idxmax()
 casos_maior  = total_por_doenca.max()
 
 print(f"\n>>> A doença com maior número de casos foi: {doenca_maior}")
 print(f">>> Total de casos: {casos_maior:,}".replace(",", "."))
 
-# ============================================================
-# 5) VISUALIZAÇÃO 
-# ============================================================
+# 5) VISUALIZAÇÃO DO GRÁFICO
 fig, (ax, ax_zoom) = plt.subplots(
     1,
     2,
